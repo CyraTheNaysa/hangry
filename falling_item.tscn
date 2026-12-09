@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cmnmx88xas1ac"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ss1bm"]
+
+[node name="FallingItem" type="Area2D" unique_id=1122983576]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=951590097]
+shape = SubResource("CircleShape2D_ss1bm")
+
+[node name="Label" type="Label" parent="." unique_id=1704337024]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1

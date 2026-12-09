@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://qqk3i2f8wtrh"]
+
+[ext_resource type="Script" uid="uid://f5u6k0qp5lue" path="res://fallingitem.gd" id="1_kwwja"]
+[ext_resource type="Texture2D" uid="uid://c6hfiwo7ugnyi" path="res://fishbone.png" id="2_m05wm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ss1bm"]
+
+[node name="baditem" type="Area2D" unique_id=1822449367]
+position = Vector2(334, 407)
+script = ExtResource("1_kwwja")
+is_food = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=82808156]
+position = Vector2(-198.99998, -248.49998)
+scale = Vector2(0.12599997, 0.11299997)
+texture = ExtResource("2_m05wm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2032877091]
+shape = SubResource("CircleShape2D_ss1bm")
