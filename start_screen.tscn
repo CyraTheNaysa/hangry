@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://qvobulaw51xj"]
+
+[ext_resource type="Script" uid="uid://cyoqvbde8igg3" path="res://start_screen.gd" id="1_ncxyx"]
+
+[node name="StartScreen" type="Control" unique_id=764636120]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ncxyx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=957244530]
+layout_mode = 0
+offset_right = 1165.0
+offset_bottom = 661.0
+color = Color(0.91764706, 0.4745098, 0.61960787, 1)
+
+[node name="Title" type="Label" parent="." unique_id=2012321288]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 134.0
+offset_right = 973.0
+offset_bottom = 258.0
+theme_override_font_sizes/font_size = 100
+text = "Hangry"
+
+[node name="Desc" type="Label" parent="." unique_id=1626577676]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 273.0
+offset_right = 326.0
+offset_bottom = 353.0
+theme_override_font_sizes/font_size = 40
+text = "It sucks when that happen"
+
+[node name="PlayButton" type="Button" parent="." unique_id=291701476]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 368.0
+offset_right = 995.0
+offset_bottom = 533.0
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

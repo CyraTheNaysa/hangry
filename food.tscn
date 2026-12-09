@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://be6qupudfxq2k"]
 
 [ext_resource type="Script" uid="uid://f5u6k0qp5lue" path="res://fallingitem.gd" id="1_8txok"]
-[ext_resource type="Texture2D" uid="uid://f30hq54f8giv" path="res://apple.png" id="2_pohk7"]
+[ext_resource type="Texture2D" uid="uid://f30hq54f8giv" path="res://food/apple.png" id="2_pohk7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ss1bm"]
+radius = 22.022715
 
 [node name="Food" type="Area2D" unique_id=1822449367]
 script = ExtResource("1_8txok")
@@ -14,4 +15,5 @@ scale = Vector2(0.07578037, 0.07005127)
 texture = ExtResource("2_pohk7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2032877091]
+position = Vector2(29, 70)
 shape = SubResource("CircleShape2D_ss1bm")

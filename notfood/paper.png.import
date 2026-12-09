@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drpaib0kn0a5a"
-path="res://.godot/imported/bread.png-d8b3a889ac3669f63b6a68bcea33f2c6.ctex"
+uid="uid://cb827l30cyxyh"
+path="res://.godot/imported/paper.png-083cc9140ec353c935658bd8e0c04923.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bread.png"
-dest_files=["res://.godot/imported/bread.png-d8b3a889ac3669f63b6a68bcea33f2c6.ctex"]
+source_file="res://notfood/paper.png"
+dest_files=["res://.godot/imported/paper.png-083cc9140ec353c935658bd8e0c04923.ctex"]
 
 [params]
 
