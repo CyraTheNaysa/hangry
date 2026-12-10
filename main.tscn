@@ -6,12 +6,35 @@
 [ext_resource type="Texture2D" uid="uid://dyb3fbcb08qm8" path="res://island.png" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dl8lgoxckyjjb" path="res://neutral.png" id="3_3dxm6"]
 [ext_resource type="Texture2D" uid="uid://c256ycqnr8eb8" path="res://plateguy1.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://co0srnavsg8pb" path="res://plateguy2.png" id="7_03owx"]
+[ext_resource type="Texture2D" uid="uid://1my5cewm0b7e" path="res://plateguy3.png" id="8_wkp8b"]
+[ext_resource type="Texture2D" uid="uid://bx5n8yi3ayd0t" path="res://plateguy4.png" id="9_20pc6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
-size = Vector2(115, 99)
+size = Vector2(84.5, 85.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(114, 22)
+size = Vector2(90, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_seoxc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_lquwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_03owx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wkp8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_20pc6")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 6.0
+}]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_lquwl"]
 
@@ -38,15 +61,16 @@ scale = Vector2(0.94650006, 0.928)
 texture = ExtResource("2_h2yge")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=841052757]
-position = Vector2(596, 281)
+position = Vector2(595, 194)
 script = ExtResource("1_glv2v")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=830813806]
+visible = false
 scale = Vector2(0.228, 0.228)
 texture = ExtResource("5_lquwl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1115313634]
-position = Vector2(1, 28)
+position = Vector2(-5.25, 28.25)
 shape = SubResource("RectangleShape2D_7mycd")
 
 [node name="PlateArea" type="Area2D" parent="Player" unique_id=1366889201]
@@ -54,8 +78,17 @@ position = Vector2(-596, -301)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlateArea" unique_id=1829727257]
-position = Vector2(597, 285)
+position = Vector2(590, 290)
 shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Playeranimation" type="AnimatedSprite2D" parent="Player" unique_id=1384112135]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_seoxc")
+animation = &"idle"
+
+[node name="IdleTimer" type="Timer" parent="Player" unique_id=663331531]
+wait_time = 3.0
+one_shot = true
 
 [node name="SpawnerTimer" type="Timer" parent="." unique_id=2111598244]
 wait_time = 1.5
@@ -94,6 +127,14 @@ theme_override_colors/font_color = Color(0.57254905, 0.23137255, 0.09411765, 1)
 theme_override_font_sizes/font_size = 30
 text = "Level : 1"
 
+[node name="PauseButton" type="Button" parent="UI" unique_id=397256527]
+process_mode = 3
+offset_left = 1068.0
+offset_top = 585.0
+offset_right = 1133.0
+offset_bottom = 638.0
+text = "Pause"
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1438688054]
 
 [node name="EndScreen" type="Control" parent="CanvasLayer" unique_id=831456476]
@@ -108,7 +149,7 @@ grow_vertical = 2
 layout_mode = 0
 offset_right = 1179.0
 offset_bottom = 659.0
-color = Color(1, 0.1254902, 1, 1)
+color = Color(0.4738505, 0.67019516, 0.6983248, 1)
 
 [node name="ResultLabel" type="Label" parent="CanvasLayer/EndScreen" unique_id=1395037945]
 layout_mode = 0
@@ -125,9 +166,9 @@ vertical_alignment = 1
 [node name="ScoreLabel" type="Label" parent="CanvasLayer/EndScreen" unique_id=379410488]
 layout_mode = 0
 offset_left = 268.0
-offset_top = 353.0
+offset_top = 266.0
 offset_right = 856.0
-offset_bottom = 513.0
+offset_bottom = 426.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "aaa"
@@ -136,9 +177,68 @@ vertical_alignment = 1
 
 [node name="RestartButton" type="Button" parent="CanvasLayer/EndScreen" unique_id=922009106]
 layout_mode = 0
-offset_left = 499.0
-offset_top = 509.0
-offset_right = 643.0
-offset_bottom = 607.0
+offset_left = 420.0
+offset_top = 508.0
+offset_right = 517.0
+offset_bottom = 589.0
+theme_override_font_sizes/font_size = 30
+text = "Restart"
 
+[node name="BestTimeLabel" type="Label" parent="CanvasLayer/EndScreen" unique_id=533330376]
+layout_mode = 0
+offset_left = -18.0
+offset_top = 385.0
+offset_right = 1127.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "o"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_trim_flags = 128
+
+[node name="MenuButton" type="Button" parent="CanvasLayer/EndScreen" unique_id=498055576]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 507.0
+offset_right = 683.0
+offset_bottom = 591.0
+theme_override_font_sizes/font_size = 40
+text = "Main Menu"
+
+[node name="PauseScreen" type="Control" parent="CanvasLayer" unique_id=1231501158]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/PauseScreen" unique_id=2016341219]
+layout_mode = 0
+offset_right = 1183.0
+offset_bottom = 666.0
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="Label" type="Label" parent="CanvasLayer/PauseScreen" unique_id=992211184]
+layout_mode = 0
+offset_top = 275.0
+offset_right = 1155.0
+offset_bottom = 429.0
+theme_override_font_sizes/font_size = 50
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WarningLabel" type="Label" parent="CanvasLayer" unique_id=254760500]
+offset_right = 1151.0
+offset_bottom = 146.0
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="WarningTimer" type="Timer" parent="." unique_id=1875284749]
+
+[connection signal="pressed" from="UI/PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/EndScreen/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/EndScreen/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="timeout" from="WarningTimer" to="." method="_on_warning_timer_timeout"]
