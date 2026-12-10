@@ -12,5 +12,6 @@ The game features:
 - Increasing difficulty as time goes on
 - Easy, Normal, and Hard difficulty modes
 - Pause menu and win/lose screens
+
 Play the game directly in your browser through itch.io
 demo link : https://acarhitam.itch.io/hangry
