@@ -14,4 +14,5 @@ The game features:
 - Pause menu and win/lose screens
 
 Play the game directly in your browser through itch.io
+NO AI WERE USED, EVERYTHING WERE FROM MY BLOOD AND TEARS (6 hours of grueling work)
 demo link : https://acarhitam.itch.io/hangry
